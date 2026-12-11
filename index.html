@@ -2,131 +2,231 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>乒乓波賽事追蹤</title>
+<meta name="description" content="國乒優先、港隊及其他焦點乒乓波賽事：賽程、比分、賽果同晉級情況，每日自動更新。">
 <style>
-  :root{--bg:#f5f6f8;--card:#fff;--ink:#1a1d21;--muted:#6b7280;--line:#e5e7eb;--red:#c8102e;--green:#0a7d42;--amber:#b45309}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:var(--red);color:#fff;padding:16px}
-  header h1{margin:0;font-size:20px}
-  header p{margin:4px 0 0;font-size:12px;opacity:.9}
-  main{max-width:640px;margin:0 auto;padding:12px}
-  h2{font-size:16px;margin:20px 4px 8px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-  .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
-  .badge{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line)}
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#191919; --muted:#76736c; --line:#e9e4da;
+    --accent:#c8102e; --accent-soft:#fdecec; --green:#0a7d42; --amber:#b45309;
+    --radius:20px; --shadow:0 6px 24px rgba(60,45,20,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:rgba(246,244,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  .head{padding:18px 0 12px}
+  h1{margin:0;font-size:24px;letter-spacing:.5px}
+  .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+  .status{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .dot.bad{background:var(--amber)}
+  button{font:inherit;cursor:pointer}
+  .refresh{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:13px}
+  .filters{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .search{width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:15px;background:var(--card);margin-bottom:4px}
+  main{padding-bottom:40px}
+  h2{font-size:17px;margin:26px 2px 10px;display:flex;align-items:baseline;gap:8px}
+  h2 small{color:var(--muted);font-size:12px;font-weight:400}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:10px}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+  .badge{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+  .badge.live{color:#fff;background:var(--accent);border-color:var(--accent)}
   .badge.finished{color:var(--green);border-color:var(--green)}
   .badge.scheduled{color:var(--amber);border-color:var(--amber)}
-  .teams{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:16px}
-  .teams .side{flex:1}
-  .teams .side.right{text-align:right}
+  .badge.chn{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+  .teams{display:flex;align-items:center;margin-top:10px;gap:8px}
+  .side{flex:1;font-size:16px;line-height:1.35}
+  .side.right{text-align:right}
+  .side .assoc{display:block;font-size:11px;color:var(--muted);margin-top:2px}
   .win{font-weight:700}
-  .score{font-size:22px;font-weight:800;padding:0 10px;white-space:nowrap}
-  .games{font-size:12px;color:var(--muted);margin-top:6px}
-  .note{font-size:13px;margin-top:6px}
-  .src{font-size:12px;margin-top:8px}
-  a{color:var(--red)}
-  footer{max-width:640px;margin:0 auto;padding:16px;font-size:12px;color:var(--muted)}
+  .score{font-size:24px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .vs{font-size:14px;color:var(--muted);font-weight:600}
+  .games{font-size:12px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+  .note{font-size:13px;margin-top:8px}
+  .src{font-size:12px;margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+  a{color:var(--accent);text-decoration:none}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);font-size:14px}
+  footer{padding:24px 0 44px;color:var(--muted);font-size:12px;line-height:1.7}
+  dialog{border:none;border-radius:24px;padding:0;max-width:min(92vw,560px);width:100%}
+  dialog::backdrop{background:rgba(20,18,15,.45)}
+  .sheet{padding:20px}
+  .sheet h3{margin:0 0 4px;font-size:18px}
+  .close{float:right;border:none;background:var(--bg);border-radius:50%;width:32px;height:32px;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
 </style>
 </head>
 <body>
 <header>
-  <h1>🏓 乒乓波賽事追蹤</h1>
-  <p>國乒優先 · 港隊及其他焦點 · 香港時間 · 資料截至 2026年12月11日 22:28（靜態快照，唔會自動更新）</p>
+  <div class="wrap head">
+    <h1>🏓 乒乓波賽事追蹤</h1>
+    <p class="sub">國乒排先，港隊同其他焦點賽跟住。只睇賽程、對陣、比分、勝負同晉級，全部香港時間。</p>
+    <div class="status">
+      <span class="dot" id="dot"></span><span id="statusText">載入緊最新資料…</span>
+      <button class="refresh" id="refreshBtn" type="button">↻ 更新</button>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip on" data-filter="all" type="button">全部重點賽事</button>
+      <button class="chip" data-filter="chn" type="button">只看國乒</button>
+      <button class="chip" data-filter="hkg" type="button">只看港隊</button>
+    </div>
+    <div class="filters" id="players"></div>
+    <input class="search" id="search" type="search" placeholder="搜尋球員、賽事或項目（例如：孫穎莎、女單）">
+  </div>
 </header>
-<main>
-  <h2>最新賽果（WTT 香港總決賽 2026）</h2>
 
-  <div class="card">
-    <div class="meta"><span>男單 · 十六強</span><span class="badge finished">已完場</span></div>
-    <div class="teams"><span class="side win">溫瑞博（中國）</span><span class="score">4 – 0</span><span class="side right">張禹珍（南韓）</span></div>
-    <div class="games">逐局：11-7、11-3、11-5、11-4</div>
-    <div class="note">晉級八強，下一輪對莫雷加</div>
-    <div class="src">來源：<a href="https://news.dayoo.com/sports/202612/11/140001_55032745.htm">廣州日報大洋網</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>女單 · 十六強</span><span class="badge finished">已完場</span></div>
-    <div class="teams"><span class="side win">陳熠（中國）</span><span class="score">4 – 1</span><span class="side right">朱雨玲（澳門）</span></div>
-    <div class="games">逐局：11-6、11-7、14-12、12-14、11-9</div>
-    <div class="note">晉級八強，下一輪對蒯曼</div>
-    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>女單 · 十六強</span><span class="badge finished">已完場</span></div>
-    <div class="teams"><span class="side win">王藝迪（中國）</span><span class="score">4 – 1</span><span class="side right">朱芊曦（南韓）</span></div>
-    <div class="note">晉級八強，下一輪對早田希娜</div>
-    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>女單 · 十六強</span><span class="badge finished">已完場</span></div>
-    <div class="teams"><span class="side">王曼昱（中國）</span><span class="score">3 – 4</span><span class="side right win">早田希娜（日本）</span></div>
-    <div class="games">逐局：9-11、11-7、9-11、14-12、12-10、10-12、5-11</div>
-    <div class="note">王曼昱止步十六強</div>
-    <div class="src">來源：<a href="https://news.dayoo.com/sports/202612/11/140001_55032745.htm">廣州日報大洋網</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>混雙 · 四強</span><span class="badge finished">已完場</span></div>
-    <div class="teams"><span class="side win">王楚欽／孫穎莎（中國）</span><span class="score">3 – 2</span><span class="side right">卡德蘭諾／高橋布魯娜（巴西）</span></div>
-    <div class="games">逐局：11-5、9-11、9-11、11-8、11-6</div>
-    <div class="note">晉級決賽</div>
-    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a></div>
-  </div>
-
-  <h2>即將開打（12月12日）</h2>
-
-  <div class="card">
-    <div class="meta"><span>女單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
-    <div class="teams"><span class="side">孫穎莎（中國）</span><span class="score">vs</span><span class="side right">橋本帆乃香（日本）</span></div>
-    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>女單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
-    <div class="teams"><span class="side">蒯曼（中國）</span><span class="score">vs</span><span class="side right">陳熠（中國）</span></div>
-    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>女單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
-    <div class="teams"><span class="side">王藝迪（中國）</span><span class="score">vs</span><span class="side right">早田希娜（日本）</span></div>
-    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>女單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
-    <div class="teams"><span class="side">石洵瑤（中國）</span><span class="score">vs</span><span class="side right">張本美和（日本）</span></div>
-    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>男單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
-    <div class="teams"><span class="side">溫瑞博（中國）</span><span class="score">vs</span><span class="side right">莫雷加（瑞典）</span></div>
-    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>男單 · 八強</span><span class="badge scheduled">未開打</span><span>12月12日 13:30</span></div>
-    <div class="teams"><span class="side">王楚欽（中國）</span><span class="score">vs</span><span class="side right">邱黨</span></div>
-    <div class="src">來源：<a href="https://sportradar.com/?q=4216873842626371528">Sportradar</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>男單 · 八強</span><span class="badge scheduled">未開打</span><span>12月12日 11:50</span></div>
-    <div class="teams"><span class="side">戶上隼輔（日本）</span><span class="score">vs</span><span class="side right">張本智和（日本）</span></div>
-    <div class="src">來源：<a href="https://www.sportingnews.com/jp/tsn/news/20261211-wtt-finals-matsushima-jorgic-quarterfinals/2bae7c1b7e4d9aa094f94b70">Sporting News</a></div>
-  </div>
-
-  <div class="card">
-    <div class="meta"><span>男單 · 八強</span><span class="badge scheduled">未開打</span><span>12月12日 18:00</span></div>
-    <div class="teams"><span class="side">松島輝空（日本）</span><span class="score">vs</span><span class="side right">雨果·卡爾德拉諾（巴西）</span></div>
-    <div class="src">來源：<a href="https://www.sportingnews.com/jp/tsn/news/20261211-wtt-finals-matsushima-jorgic-quarterfinals/2bae7c1b7e4d9aa094f94b70">Sporting News</a></div>
-  </div>
+<main class="wrap">
+  <section>
+    <h2>正在比賽 <small>官方即時比分</small></h2>
+    <div id="live"></div>
+  </section>
+  <section>
+    <h2>最新賽果 <small>過去 48 小時</small></h2>
+    <div id="results"></div>
+  </section>
+  <section>
+    <h2>即將開打 <small>未來 48 小時</small></h2>
+    <div id="upcoming"></div>
+  </section>
+  <footer>
+    資料由 GitHub Actions 每日自動查核 WTT 官方賽果並更新 data.json；每次開呢頁都會重新讀取最新資料，唔用舊快取。<br>
+    無官方即時比分就只顯示狀態，唔估算；時間未公布會標示「待公布」；查核失敗會保留上次資料並標示「未能更新」。
+  </footer>
 </main>
-<footer>呢個係靜態快照，資料截至 2026年12月11日 22:28，唔會自動更新。完整即時版喺 Muse 入面嘅「乒乓波賽事追蹤」空間。</footer>
+
+<dialog id="detail"><div class="sheet" id="sheet"></div></dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+let DATA = {matches:[], players:[], meta:{}};
+let filter = 'all', player = '', query = '';
+
+const ASSOC = {CHN:'中國',HKG:'香港',JPN:'日本',KOR:'南韓',MAC:'澳門',BRA:'巴西',SWE:'瑞典',GER:'德國',FRA:'法國',TPE:'中華台北',IND:'印度',USA:'美國',AUS:'澳洲',SGP:'新加坡',THA:'泰國',PRK:'北韓',ROU:'羅馬尼亞',EGY:'埃及',NGR:'尼日利亞',PUR:'波多黎各',CAN:'加拿大',GBR:'英國',ESP:'西班牙',POR:'葡萄牙',AUT:'奧地利',DEN:'丹麥',CRO:'克羅地亞',POL:'波蘭',UKR:'烏克蘭',IRI:'伊朗',KAZ:'哈薩克'};
+const STATUS = {live:['進行中','live'],finished:['已完場','finished'],scheduled:['未開打','scheduled']};
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtTime(m){
+  if(m.startLabel) return m.startLabel;
+  if(!m.startAt) return '待公布';
+  const d = new Date(m.startAt);
+  return d.toLocaleString('zh-HK',{timeZone:'Asia/Hong_Kong',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+}
+function priority(m){
+  if(m.assocA==='CHN'||m.assocB==='CHN') return 0;
+  if(m.assocA==='HKG'||m.assocB==='HKG') return 1;
+  return 2;
+}
+function visible(m){
+  if(filter==='chn' && !(m.assocA==='CHN'||m.assocB==='CHN')) return false;
+  if(filter==='hkg' && !(m.assocA==='HKG'||m.assocB==='HKG')) return false;
+  if(player && !(m.sideA.includes(player)||m.sideB.includes(player))) return false;
+  if(query){
+    const hay = [m.eventName,m.discipline,m.round,m.sideA,m.sideB].join(' ');
+    if(!hay.includes(query)) return false;
+  }
+  return true;
+}
+function card(m){
+  const [label,cls] = STATUS[m.status] || [m.status,''];
+  const score = (m.scoreA!=null && m.scoreB!=null)
+    ? `<span class="score">${m.scoreA} – ${m.scoreB}</span>`
+    : `<span class="vs">VS</span>`;
+  const games = m.gameScores && m.gameScores.length
+    ? `<div class="games">逐局：${m.gameScores.map(esc).join('、')}</div>` : '';
+  const noteParts = [];
+  if(m.advancement) noteParts.push(m.advancement);
+  if(m.nextOpponent) noteParts.push('下一輪對' + m.nextOpponent);
+  if(m.note) noteParts.push(m.note);
+  const note = noteParts.length ? `<div class="note">${noteParts.map(esc).join(' · ')}</div>` : '';
+  const src = m.sourceUrl ? `<a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener">來源：${esc(m.sourceName||'官方')}</a>` : '';
+  const stream = m.streamUrl ? `<a href="${esc(m.streamUrl)}" target="_blank" rel="noopener">官方直播</a>` : '';
+  return `<article class="card" data-id="${esc(m.id)}" tabindex="0">
+    <div class="meta">
+      <span>${esc(m.eventName)}</span><span>${esc(m.discipline)} · ${esc(m.round)}</span>
+      <span class="badge ${cls}">${label}</span>
+      ${priority(m)===0?'<span class="badge chn">國乒</span>':priority(m)===1?'<span class="badge">港隊</span>':''}
+      <span>${esc(fmtTime(m))}</span>
+    </div>
+    <div class="teams">
+      <span class="side ${m.winnerSide===0?'win':''}">${esc(m.sideA)}<span class="assoc">${esc(ASSOC[m.assocA]||m.assocA||'')}</span></span>
+      ${score}
+      <span class="side right ${m.winnerSide===1?'win':''}">${esc(m.sideB)}<span class="assoc">${esc(ASSOC[m.assocB]||m.assocB||'')}</span></span>
+    </div>
+    ${games}${note}
+    <div class="src">${src}${stream}</div>
+  </article>`;
+}
+function renderSection(el, list, emptyText){
+  const items = list.filter(visible).sort((a,b)=>priority(a)-priority(b) || String(a.startAt||'9999').localeCompare(String(b.startAt||'9999')));
+  el.innerHTML = items.length ? items.map(card).join('') : `<div class="empty">${emptyText}</div>`;
+  el.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('click',()=>showDetail(c.dataset.id));
+  });
+}
+function render(){
+  const now = Date.now(), H48 = 48*3600*1000;
+  const ms = DATA.matches || [];
+  renderSection($('#live'), ms.filter(m=>m.status==='live'), '而家冇進行中嘅焦點賽事');
+  renderSection($('#results'), ms.filter(m=>m.status==='finished' && (!m.startAt || now - new Date(m.startAt) <= H48)), '過去 48 小時冇焦點賽果');
+  renderSection($('#upcoming'), ms.filter(m=>m.status==='scheduled'), '未來 48 小時冇已確認嘅焦點賽程');
+  const meta = DATA.meta || {};
+  const when = meta.updatedAt ? new Date(meta.updatedAt).toLocaleString('zh-HK',{timeZone:'Asia/Hong_Kong',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}) : '未有';
+  $('#statusText').textContent = meta.status==='failed'
+    ? `未能更新 · 顯示上次確認資料（${when}）`
+    : `最後查核：${when}（香港時間）· 每日自動更新`;
+  $('#dot').className = 'dot' + (meta.status==='failed' ? ' bad' : '');
+  const box = $('#players');
+  box.innerHTML = (DATA.players||[]).map(p=>
+    `<button class="chip ${player===p?'on':''}" data-player="${esc(p)}" type="button">${esc(p)}</button>`).join('');
+  box.querySelectorAll('[data-player]').forEach(b=>b.addEventListener('click',()=>{
+    player = player===b.dataset.player ? '' : b.dataset.player; render();
+  }));
+}
+function showDetail(id){
+  const m = (DATA.matches||[]).find(x=>x.id===id);
+  if(!m) return;
+  const h2h = m.headToHead || [];
+  const rows = h2h.length
+    ? `<table><tr><th>日期</th><th>賽事</th><th>勝方</th><th>比分</th></tr>${h2h.map(h=>
+        `<tr><td>${esc(h.date)}</td><td>${esc(h.event)}</td><td>${esc(h.winner)}</td><td>${esc(h.score)}</td></tr>`).join('')}</table>
+       ${m.headToHeadPartial?'<p class="games">部分紀錄，唔代表完整生涯戰績。</p>':''}`
+    : '<p class="games">暫時冇可核實嘅交手紀錄。</p>';
+  $('#sheet').innerHTML = `<button class="close" onclick="document.getElementById('detail').close()">✕</button>
+    <h3>${esc(m.sideA)} vs ${esc(m.sideB)}</h3>
+    <p class="sub">${esc(m.eventName)} · ${esc(m.discipline)} · ${esc(m.round)} · ${esc(fmtTime(m))}</p>
+    ${card(m)}
+    <h3 style="margin-top:16px">最近交手</h3>${rows}`;
+  $('#detail').showModal();
+}
+async function load(){
+  $('#statusText').textContent = '查核緊最新資料…';
+  try{
+    const res = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
+    if(!res.ok) throw new Error(res.status);
+    DATA = await res.json();
+  }catch(e){
+    $('#statusText').textContent = '未能更新 · 讀唔到 data.json';
+    $('#dot').className = 'dot bad';
+    if(!DATA.matches.length){
+      $('#live').innerHTML = $('#results').innerHTML = $('#upcoming').innerHTML =
+        '<div class="empty">未能更新，請稍後再試</div>';
+      return;
+    }
+  }
+  render();
+}
+document.querySelectorAll('#filters [data-filter]').forEach(b=>b.addEventListener('click',()=>{
+  filter = b.dataset.filter;
+  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+}));
+$('#search').addEventListener('input',e=>{query=e.target.value.trim();render();});
+$('#refreshBtn').addEventListener('click',load);
+load();
+</script>
 </body>
 </html>

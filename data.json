@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-11T14:58:02.727280Z",
+    "status": "ok",
+    "source": "GitHub Actions daily check of WTT official results feed",
+    "eventCache": {
+      "3350": {
+        "maxDate": "2026-09-06T11:00:00+00:00"
+      },
+      "3352": {
+        "maxDate": "2026-11-27T16:05:00+00:00"
+      },
+      "3353": {
+        "maxDate": "2026-01-11T12:45:00+00:00"
+      },
+      "3354": {
+        "maxDate": "2026-01-31T15:15:00+00:00"
+      },
+      "3355": {
+        "maxDate": "2026-01-31T18:15:00+00:00"
+      },
+      "3356": {
+        "maxDate": "2026-03-16T17:15:00+00:00"
+      },
+      "3357": {
+        "maxDate": "2026-04-22T16:15:00+00:00"
+      },
+      "3358": {
+        "maxDate": "2026-05-14T15:15:00+00:00"
+      },
+      "3359": {
+        "maxDate": "2026-07-05T15:10:00+00:00"
+      },
+      "3360": {
+        "maxDate": "2026-05-19T17:15:00+00:00"
+      },
+      "3361": {
+        "maxDate": "2026-05-24T15:45:00+00:00"
+      },
+      "3363": {
+        "maxDate": "2026-07-12T21:15:00+00:00"
+      },
+      "3364": {
+        "maxDate": "2026-07-23T10:15:00+00:00"
+      },
+      "3365": {
+        "maxDate": "2026-07-28T13:15:00+00:00"
+      },
+      "3366": {
+        "maxDate": "2026-07-22T15:00:00+00:00"
+      },
+      "3367": {
+        "maxDate": "2026-09-30T20:15:00+00:00"
+      },
+      "3368": {
+        "maxDate": "2026-10-05T20:30:00+00:00"
+      },
+      "3369": {
+        "maxDate": "2026-10-26T14:30:00+00:00"
+      },
+      "3370": {
+        "maxDate": "2026-11-08T18:15:00+00:00"
+      },
+      "3371": {
+        "maxDate": "2026-09-18T11:15:00+00:00"
+      },
+      "3373": {
+        "maxDate": "2026-04-11T14:45:00+00:00"
+      },
+      "3374": {
+        "maxDate": "2026-08-23T16:15:00+00:00"
+      },
+      "3375": {
+        "maxDate": "2026-09-27T16:15:00+00:00"
+      },
+      "3376": {
+        "maxDate": "2026-11-01T12:45:00+00:00"
+      },
+      "3377": {
+        "maxDate": "2026-11-28T14:45:00+00:00"
+      },
+      "3378": {
+        "maxDate": "2026-12-06T12:00:00+00:00"
+      },
+      "3379": {
+        "maxDate": "2026-04-05T12:15:00+00:00"
+      },
+      "3415": {
+        "maxDate": "2026-09-12T10:15:00+00:00"
+      },
+      "3469": {
+        "maxDate": "2026-11-17T07:15:00+00:00"
+      },
+      "3478": {
+        "maxDate": "2026-05-26T00:00:00+00:00"
+      },
+      "3479": {
+        "maxDate": "2026-07-27T00:30:00+00:00"
+      },
+      "3480": {
+        "maxDate": "2026-08-09T01:30:00+00:00"
+      },
+      "3481": {
+        "maxDate": "2026-10-21T21:00:00+00:00"
+      },
+      "3482": {
+        "maxDate": "2026-11-14T14:00:00+00:00"
+      },
+      "3496": {
+        "maxDate": "2026-02-17T14:30:00+00:00"
+      },
+      "3497": {
+        "maxDate": "2026-02-17T14:30:00+00:00"
+      }
+    }
+  },
+  "players": [
+    "馬龍",
+    "樊振東",
+    "孫穎莎",
+    "王曼昱"
+  ],
+  "matches": [
+    {
+      "id": "hkf26-ms-r16-wen-zhang",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "男單",
+      "round": "十六強",
+      "sideA": "溫瑞博",
+      "assocA": "CHN",
+      "sideB": "張禹珍",
+      "assocB": "KOR",
+      "status": "finished",
+      "scoreA": 4,
+      "scoreB": 0,
+      "gameScores": [
+        "11-7",
+        "11-3",
+        "11-5",
+        "11-4"
+      ],
+      "advancement": "晉級八強",
+      "nextOpponent": "莫雷加",
+      "startAt": "2026-12-11T04:00:00.000Z",
+      "startLabel": null,
+      "sourceName": "廣州日報大洋網",
+      "sourceUrl": "https://news.dayoo.com/sports/202612/11/140001_55032745.htm",
+      "streamUrl": null,
+      "winnerSide": 0,
+      "note": null
+    },
+    {
+      "id": "hkf26-ws-r16-chen-zhu",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "女單",
+      "round": "十六強",
+      "sideA": "陳熠",
+      "assocA": "CHN",
+      "sideB": "朱雨玲",
+      "assocB": "MAC",
+      "status": "finished",
+      "scoreA": 4,
+      "scoreB": 1,
+      "gameScores": [
+        "11-6",
+        "11-7",
+        "14-12",
+        "12-14",
+        "11-9"
+      ],
+      "advancement": "晉級八強",
+      "nextOpponent": "蒯曼",
+      "startAt": "2026-12-11T04:00:00.000Z",
+      "startLabel": null,
+      "sourceName": "881903",
+      "sourceUrl": "https://www.881903.com/news/amp/sports/2663959",
+      "streamUrl": null,
+      "winnerSide": 0,
+      "note": null
+    },
+    {
+      "id": "hkf26-ws-r16-wangm-hayata",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "女單",
+      "round": "十六強",
+      "sideA": "王曼昱",
+      "assocA": "CHN",
+      "sideB": "早田希娜",
+      "assocB": "JPN",
+      "status": "finished",
+      "scoreA": 3,
+      "scoreB": 4,
+      "gameScores": [
+        "9-11",
+        "11-7",
+        "9-11",
+        "14-12",
+        "12-10",
+        "10-12",
+        "5-11"
+      ],
+      "advancement": "止步十六強",
+      "nextOpponent": null,
+      "startAt": "2026-12-11T04:00:00.000Z",
+      "startLabel": null,
+      "sourceName": "廣州日報大洋網",
+      "sourceUrl": "https://news.dayoo.com/sports/202612/11/140001_55032745.htm",
+      "streamUrl": null,
+      "winnerSide": 1,
+      "note": null
+    },
+    {
+      "id": "hkf26-ws-r16-wangy-zhu",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "女單",
+      "round": "十六強",
+      "sideA": "王藝迪",
+      "assocA": "CHN",
+      "sideB": "朱芊曦",
+      "assocB": "KOR",
+      "status": "finished",
+      "scoreA": 4,
+      "scoreB": 1,
+      "gameScores": [],
+      "advancement": "晉級八強",
+      "nextOpponent": "早田希娜",
+      "startAt": "2026-12-11T04:00:00.000Z",
+      "startLabel": null,
+      "sourceName": "881903",
+      "sourceUrl": "https://www.881903.com/news/amp/sports/2663959",
+      "streamUrl": null,
+      "winnerSide": 0,
+      "note": null
+    },
+    {
+      "id": "hkf26-xd-sf-wangsun-bra",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "混雙",
+      "round": "四強",
+      "sideA": "王楚欽／孫穎莎",
+      "assocA": "CHN",
+      "sideB": "卡德蘭諾／高橋布魯娜",
+      "assocB": "BRA",
+      "status": "finished",
+      "scoreA": 3,
+      "scoreB": 2,
+      "gameScores": [
+        "11-5",
+        "9-11",
+        "9-11",
+        "11-8",
+        "11-6"
+      ],
+      "advancement": "晉級決賽",
+      "nextOpponent": null,
+      "startAt": "2026-12-11T04:00:00.000Z",
+      "startLabel": null,
+      "sourceName": "881903",
+      "sourceUrl": "https://www.881903.com/news/amp/sports/2663959",
+      "streamUrl": null,
+      "winnerSide": 0,
+      "note": null
+    },
+    {
+      "id": "hkf26-ms-qf-togami-harimoto",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "男單",
+      "round": "八強",
+      "sideA": "戶上隼輔",
+      "assocA": "JPN",
+      "sideB": "張本智和",
+      "assocB": "JPN",
+      "status": "scheduled",
+      "scoreA": null,
+      "scoreB": null,
+      "gameScores": [],
+      "advancement": null,
+      "nextOpponent": null,
+      "startAt": "2026-12-12T03:50:00.000Z",
+      "startLabel": null,
+      "sourceName": "Sporting News",
+      "sourceUrl": "https://www.sportingnews.com/jp/tsn/news/20261211-wtt-finals-matsushima-jorgic-quarterfinals/2bae7c1b7e4d9aa094f94b70",
+      "streamUrl": null,
+      "winnerSide": null,
+      "note": null
+    },
+    {
+      "id": "hkf26-ms-qf-wang-qiu",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "男單",
+      "round": "八強",
+      "sideA": "王楚欽",
+      "assocA": "CHN",
+      "sideB": "邱黨",
+      "assocB": "GER",
+      "status": "scheduled",
+      "scoreA": null,
+      "scoreB": null,
+      "gameScores": [],
+      "advancement": null,
+      "nextOpponent": null,
+      "startAt": "2026-12-12T05:30:00.000Z",
+      "startLabel": null,
+      "sourceName": "Sportradar",
+      "sourceUrl": "https://sportradar.com/?q=4216873842626371528",
+      "streamUrl": null,
+      "winnerSide": null,
+      "note": null
+    },
+    {
+      "id": "hkf26-ms-qf-matsushima-calderano",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "男單",
+      "round": "八強",
+      "sideA": "松島輝空",
+      "assocA": "JPN",
+      "sideB": "雨果·卡爾德拉諾",
+      "assocB": "BRA",
+      "status": "scheduled",
+      "scoreA": null,
+      "scoreB": null,
+      "gameScores": [],
+      "advancement": null,
+      "nextOpponent": null,
+      "startAt": "2026-12-12T10:00:00.000Z",
+      "startLabel": null,
+      "sourceName": "Sporting News",
+      "sourceUrl": "https://www.sportingnews.com/jp/tsn/news/20261211-wtt-finals-matsushima-jorgic-quarterfinals/2bae7c1b7e4d9aa094f94b70",
+      "streamUrl": null,
+      "winnerSide": null,
+      "note": null
+    },
+    {
+      "id": "hkf26-ms-qf-wen-moregard",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "男單",
+      "round": "八強",
+      "sideA": "溫瑞博",
+      "assocA": "CHN",
+      "sideB": "莫雷加",
+      "assocB": "SWE",
+      "status": "scheduled",
+      "scoreA": null,
+      "scoreB": null,
+      "gameScores": [],
+      "advancement": null,
+      "nextOpponent": null,
+      "startAt": null,
+      "startLabel": "待公布",
+      "sourceName": "881903",
+      "sourceUrl": "https://www.881903.com/news/amp/sports/2663959",
+      "streamUrl": "https://www.worldtabletennis.com/livevideo",
+      "winnerSide": null,
+      "note": null
+    },
+    {
+      "id": "hkf26-ws-qf-kuai-chen",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "女單",
+      "round": "八強",
+      "sideA": "蒯曼",
+      "assocA": "CHN",
+      "sideB": "陳熠",
+      "assocB": "CHN",
+      "status": "scheduled",
+      "scoreA": null,
+      "scoreB": null,
+      "gameScores": [],
+      "advancement": null,
+      "nextOpponent": null,
+      "startAt": null,
+      "startLabel": "待公布",
+      "sourceName": "881903",
+      "sourceUrl": "https://www.881903.com/news/amp/sports/2663959",
+      "streamUrl": "https://www.worldtabletennis.com/livevideo",
+      "winnerSide": null,
+      "note": null
+    },
+    {
+      "id": "hkf26-ws-qf-shi-harimoto",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "女單",
+      "round": "八強",
+      "sideA": "石洵瑤",
+      "assocA": "CHN",
+      "sideB": "張本美和",
+      "assocB": "JPN",
+      "status": "scheduled",
+      "scoreA": null,
+      "scoreB": null,
+      "gameScores": [],
+      "advancement": null,
+      "nextOpponent": null,
+      "startAt": null,
+      "startLabel": "待公布",
+      "sourceName": "881903",
+      "sourceUrl": "https://www.881903.com/news/amp/sports/2663959",
+      "streamUrl": "https://www.worldtabletennis.com/livevideo",
+      "winnerSide": null,
+      "note": null
+    },
+    {
+      "id": "hkf26-ws-qf-sun-hashimoto",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "女單",
+      "round": "八強",
+      "sideA": "孫穎莎",
+      "assocA": "CHN",
+      "sideB": "橋本帆乃香",
+      "assocB": "JPN",
+      "status": "scheduled",
+      "scoreA": null,
+      "scoreB": null,
+      "gameScores": [],
+      "advancement": null,
+      "nextOpponent": null,
+      "startAt": null,
+      "startLabel": "待公布",
+      "sourceName": "881903",
+      "sourceUrl": "https://www.881903.com/news/amp/sports/2663959",
+      "streamUrl": "https://www.worldtabletennis.com/livevideo",
+      "winnerSide": null,
+      "note": null
+    },
+    {
+      "id": "hkf26-ws-qf-wangy-hayata",
+      "eventName": "WTT 香港總決賽 2026",
+      "discipline": "女單",
+      "round": "八強",
+      "sideA": "王藝迪",
+      "assocA": "CHN",
+      "sideB": "早田希娜",
+      "assocB": "JPN",
+      "status": "scheduled",
+      "scoreA": null,
+      "scoreB": null,
+      "gameScores": [],
+      "advancement": null,
+      "nextOpponent": null,
+      "startAt": null,
+      "startLabel": "待公布",
+      "sourceName": "881903",
+      "sourceUrl": "https://www.881903.com/news/amp/sports/2663959",
+      "streamUrl": "https://www.worldtabletennis.com/livevideo",
+      "winnerSide": null,
+      "note": null
+    }
+  ]
+}

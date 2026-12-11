@@ -1,0 +1,8 @@
+{
+  "trackedPlayers": ["馬龍", "樊振東", "孫穎莎", "王曼昱"],
+  "priorityAssociations": ["CHN", "HKG"],
+  "wttEventIds": [],
+  "wttScanFrom": 3350,
+  "wttScanTo": 3500,
+  "note": "wttEventIds: add a WTT event id here to always check that event. The daily workflow also scans wttScanFrom..wttScanTo for newly published official results."
+}
