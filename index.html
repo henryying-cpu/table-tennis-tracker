@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乒乓波賽事追蹤</title>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--ink:#1a1d21;--muted:#6b7280;--line:#e5e7eb;--red:#c8102e;--green:#0a7d42;--amber:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--red);color:#fff;padding:16px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:4px 0 0;font-size:12px;opacity:.9}
+  main{max-width:640px;margin:0 auto;padding:12px}
+  h2{font-size:16px;margin:20px 4px 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line)}
+  .badge.finished{color:var(--green);border-color:var(--green)}
+  .badge.scheduled{color:var(--amber);border-color:var(--amber)}
+  .teams{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:16px}
+  .teams .side{flex:1}
+  .teams .side.right{text-align:right}
+  .win{font-weight:700}
+  .score{font-size:22px;font-weight:800;padding:0 10px;white-space:nowrap}
+  .games{font-size:12px;color:var(--muted);margin-top:6px}
+  .note{font-size:13px;margin-top:6px}
+  .src{font-size:12px;margin-top:8px}
+  a{color:var(--red)}
+  footer{max-width:640px;margin:0 auto;padding:16px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏓 乒乓波賽事追蹤</h1>
+  <p>國乒優先 · 港隊及其他焦點 · 香港時間 · 資料截至 2026年12月11日 22:28（靜態快照，唔會自動更新）</p>
+</header>
+<main>
+  <h2>最新賽果（WTT 香港總決賽 2026）</h2>
+
+  <div class="card">
+    <div class="meta"><span>男單 · 十六強</span><span class="badge finished">已完場</span></div>
+    <div class="teams"><span class="side win">溫瑞博（中國）</span><span class="score">4 – 0</span><span class="side right">張禹珍（南韓）</span></div>
+    <div class="games">逐局：11-7、11-3、11-5、11-4</div>
+    <div class="note">晉級八強，下一輪對莫雷加</div>
+    <div class="src">來源：<a href="https://news.dayoo.com/sports/202612/11/140001_55032745.htm">廣州日報大洋網</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>女單 · 十六強</span><span class="badge finished">已完場</span></div>
+    <div class="teams"><span class="side win">陳熠（中國）</span><span class="score">4 – 1</span><span class="side right">朱雨玲（澳門）</span></div>
+    <div class="games">逐局：11-6、11-7、14-12、12-14、11-9</div>
+    <div class="note">晉級八強，下一輪對蒯曼</div>
+    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>女單 · 十六強</span><span class="badge finished">已完場</span></div>
+    <div class="teams"><span class="side win">王藝迪（中國）</span><span class="score">4 – 1</span><span class="side right">朱芊曦（南韓）</span></div>
+    <div class="note">晉級八強，下一輪對早田希娜</div>
+    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>女單 · 十六強</span><span class="badge finished">已完場</span></div>
+    <div class="teams"><span class="side">王曼昱（中國）</span><span class="score">3 – 4</span><span class="side right win">早田希娜（日本）</span></div>
+    <div class="games">逐局：9-11、11-7、9-11、14-12、12-10、10-12、5-11</div>
+    <div class="note">王曼昱止步十六強</div>
+    <div class="src">來源：<a href="https://news.dayoo.com/sports/202612/11/140001_55032745.htm">廣州日報大洋網</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>混雙 · 四強</span><span class="badge finished">已完場</span></div>
+    <div class="teams"><span class="side win">王楚欽／孫穎莎（中國）</span><span class="score">3 – 2</span><span class="side right">卡德蘭諾／高橋布魯娜（巴西）</span></div>
+    <div class="games">逐局：11-5、9-11、9-11、11-8、11-6</div>
+    <div class="note">晉級決賽</div>
+    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a></div>
+  </div>
+
+  <h2>即將開打（12月12日）</h2>
+
+  <div class="card">
+    <div class="meta"><span>女單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
+    <div class="teams"><span class="side">孫穎莎（中國）</span><span class="score">vs</span><span class="side right">橋本帆乃香（日本）</span></div>
+    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>女單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
+    <div class="teams"><span class="side">蒯曼（中國）</span><span class="score">vs</span><span class="side right">陳熠（中國）</span></div>
+    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>女單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
+    <div class="teams"><span class="side">王藝迪（中國）</span><span class="score">vs</span><span class="side right">早田希娜（日本）</span></div>
+    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>女單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
+    <div class="teams"><span class="side">石洵瑤（中國）</span><span class="score">vs</span><span class="side right">張本美和（日本）</span></div>
+    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>男單 · 八強</span><span class="badge scheduled">未開打</span><span>時間待公布</span></div>
+    <div class="teams"><span class="side">溫瑞博（中國）</span><span class="score">vs</span><span class="side right">莫雷加（瑞典）</span></div>
+    <div class="src">來源：<a href="https://www.881903.com/news/amp/sports/2663959">881903</a> · <a href="https://www.worldtabletennis.com/livevideo">WTT 官方直播</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>男單 · 八強</span><span class="badge scheduled">未開打</span><span>12月12日 13:30</span></div>
+    <div class="teams"><span class="side">王楚欽（中國）</span><span class="score">vs</span><span class="side right">邱黨</span></div>
+    <div class="src">來源：<a href="https://sportradar.com/?q=4216873842626371528">Sportradar</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>男單 · 八強</span><span class="badge scheduled">未開打</span><span>12月12日 11:50</span></div>
+    <div class="teams"><span class="side">戶上隼輔（日本）</span><span class="score">vs</span><span class="side right">張本智和（日本）</span></div>
+    <div class="src">來源：<a href="https://www.sportingnews.com/jp/tsn/news/20261211-wtt-finals-matsushima-jorgic-quarterfinals/2bae7c1b7e4d9aa094f94b70">Sporting News</a></div>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span>男單 · 八強</span><span class="badge scheduled">未開打</span><span>12月12日 18:00</span></div>
+    <div class="teams"><span class="side">松島輝空（日本）</span><span class="score">vs</span><span class="side right">雨果·卡爾德拉諾（巴西）</span></div>
+    <div class="src">來源：<a href="https://www.sportingnews.com/jp/tsn/news/20261211-wtt-finals-matsushima-jorgic-quarterfinals/2bae7c1b7e4d9aa094f94b70">Sporting News</a></div>
+  </div>
+</main>
+<footer>呢個係靜態快照，資料截至 2026年12月11日 22:28，唔會自動更新。完整即時版喺 Muse 入面嘅「乒乓波賽事追蹤」空間。</footer>
+</body>
+</html>
